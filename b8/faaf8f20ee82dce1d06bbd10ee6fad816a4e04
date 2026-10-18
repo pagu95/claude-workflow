@@ -1,0 +1,47 @@
+.gitignore
+  s_c64253d5c3bdb5::t_e993e52417bb22 1-5
+install.sh
+  s_c64253d5c3bdb5::t_e7f2b6350572c5 1-50
+skills/design/SKILL.md
+  s_c64253d5c3bdb5::t_5279564622be9a 1-92
+skills/unslop/SKILL.md
+  s_c64253d5c3bdb5::t_16b21e3e4ac144 1-79
+CLAUDE.md
+  s_c64253d5c3bdb5::t_8d614f85484572 1-54
+README.md
+  s_c64253d5c3bdb5::t_7ccad3a52f5f6d 1-39
+WORKFLOW.md
+  s_c64253d5c3bdb5::t_c3b25c45adf733 1-60
+profiles/TEMPLATE.md
+  s_c64253d5c3bdb5::t_ca403bebeafb3c 1-36
+profiles/ckore.md
+  s_c64253d5c3bdb5::t_f30c99ec669176 1-47
+skills/blast-radius/SKILL.md
+  s_c64253d5c3bdb5::t_5183604c2e19c7 1-57
+skills/build/SKILL.md
+  s_c64253d5c3bdb5::t_c97f2e841c2aff 1-74
+skills/correct/SKILL.md
+  s_c64253d5c3bdb5::t_5dc5661716eff9 1-55
+skills/diagnose/SKILL.md
+  s_c64253d5c3bdb5::t_e1601d038504c1 1-76
+skills/handoff/SKILL.md
+  s_c64253d5c3bdb5::t_2c089d3c42ca89 1-47
+skills/review/SKILL.md
+  s_c64253d5c3bdb5::t_515991617ea5aa 1-78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "b8faaf8f20ee82dce1d06bbd10ee6fad816a4e04",
+  "prompts": {},
+  "sessions": {
+    "s_c64253d5c3bdb5": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e004beb0-62e0-4981-8702-3e58b3ccdd25",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
