@@ -1,0 +1,19 @@
+skills/retro/LESSONS.md
+  s_32e2c377869700::t_cfa5117c24906b 21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "af2d3ccd9aa041c8ea1ceddff00160909a9d94e8",
+  "prompts": {},
+  "sessions": {
+    "s_32e2c377869700": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5f7cd01c-3703-409e-a431-c5c9eb1bad71",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
