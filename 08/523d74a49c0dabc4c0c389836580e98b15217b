@@ -1,0 +1,21 @@
+skills/design/SKILL.md
+  s_41f0fd9701d889::t_ade0c3111ac0cb 14
+skills/retro/LESSONS.md
+  s_41f0fd9701d889::t_81013f159e0674 27,49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "08523d74a49c0dabc4c0c389836580e98b15217b",
+  "prompts": {},
+  "sessions": {
+    "s_41f0fd9701d889": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6e3f77a3-9f02-4ea1-b706-0ffc9a4b8021",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
