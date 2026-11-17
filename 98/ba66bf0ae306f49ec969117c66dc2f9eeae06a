@@ -1,0 +1,35 @@
+hooks/README.md
+  s_c228ac1a7b1213::t_6bbad3d3a785d6 5,9,12,14,90,92
+hooks/brief_guard.py
+  s_c228ac1a7b1213::t_5cbaaab6780869 7-12,31-36
+hooks/context_guard.py
+  s_c228ac1a7b1213::t_0194838fb3fcaa 6-8,11,23,70-87,114,117-118,122-123,132-134
+hooks/test_brief_guard.py
+  s_c228ac1a7b1213::t_b6ec9f1410285b 18-25,45-53
+hooks/test_context_guard.py
+  s_c228ac1a7b1213::t_34be2ae62283ad 58-75
+skills/retro/LESSONS.md
+  s_c228ac1a7b1213::t_fb1aa84197c1c2 25,27,44
+skills/retro/SKILL.md
+  s_c228ac1a7b1213::t_2073824a186bac 18,29
+skills/retro/analyze.py
+  s_c228ac1a7b1213::t_0bb324a6394b12 644-647,652-658,689,703-745,797-802
+skills/retro/prices.json
+  s_c228ac1a7b1213::t_1ab025d288fc2c 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.15",
+  "base_commit_sha": "98ba66bf0ae306f49ec969117c66dc2f9eeae06a",
+  "prompts": {},
+  "sessions": {
+    "s_c228ac1a7b1213": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "efcebe28-e8bf-46a9-8c55-50a876b9e81e",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
