@@ -39,6 +39,11 @@ Add this to both prompts:
   - Non-idempotent job or webhook handlers, flagged only where the handler really retries.
   - Everything else listed in the profile's "Data store risks".
 - **Tests** (`tautological-test`). Tautological tests, where the expected value is computed the same way the code computes it.
+- **Modern web** (`legacy-web`), only when the diff touches UI, CSS or client JS. Judge by Modern Web Guidance and the profile's "Browser support" (default: Baseline Widely available); label these "possible" unless a repo rule makes them hard:
+  - a legacy pattern a guide covers
+  - a feature that isn't Widely available, used without the guide's fallback
+  - a native element (`<dialog>`, popover, `<details>`) re-implemented by hand
+  - Optional: `npx -y modern-web-guidance@latest legacy-scan <file> --json` on each changed frontend file, never the whole repo. A scan finding is a claim: report it only when its `keepWhen`/`dropWhen` rubric and the surrounding code agree.
 - **Smells.** Always label these "possible X", never as hard violations:
   - duplicated logic (`duplicated-logic`)
   - speculative generality, plus validators, guards or parsers beyond what the spec needs (`speculative-generality`)

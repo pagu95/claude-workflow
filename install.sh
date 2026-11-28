@@ -7,6 +7,7 @@
 #   <dir>/ledger/LESSONS.md to ~/.claude/retro/LESSONS.md, and records <dir> in ~/.claude/claude-workflow-overlay
 # - a real profile or ledger file is replaced by a link only when its content is identical to the repo's
 # - adds an @import of this repo's CLAUDE.md to ~/.claude/CLAUDE.md (never overwrites the file)
+# - installs the Modern Web Guidance plugin if it's missing; a failure there only prints a note
 set -euo pipefail
 
 # Git Bash on Windows copies instead of linking unless asked for native symlinks.
@@ -130,6 +131,16 @@ if ls -d "$CLAUDE_DIR"/plugins/cache/*/superpowers >/dev/null 2>&1; then
 fi
 if [ -e "$CLAUDE_DIR/skills/session-cost-review" ]; then
   echo "note: ~/.claude/skills/session-cost-review is now merged into ckore-retro; remove it so only one triggers."
+fi
+# Modern Web Guidance (frontend guides the design, tdd, build and review skills call) is a plugin, not
+# one of this repo's skills. Offline or without the `claude` CLI the install still succeeds.
+MWG="modern-web-guidance@claude-plugins-official"
+if ls -d "$CLAUDE_DIR"/plugins/cache/*/modern-web-guidance >/dev/null 2>&1; then
+  echo "plugin  modern-web-guidance (already installed)"
+elif command -v claude >/dev/null 2>&1 && claude plugin install "$MWG" </dev/null >/dev/null 2>&1; then
+  echo "plugin  modern-web-guidance"
+else
+  echo "note: couldn't install the Modern Web Guidance plugin. Run: claude plugin install $MWG (until then the skills reach it through npx)."
 fi
 command -v node >/dev/null 2>&1 || echo "note: node isn't on PATH; ckore-design's visual companion needs it."
 echo "done. Private profiles, skills and your lessons ledger belong in an overlay repo (--overlay), never in this one."

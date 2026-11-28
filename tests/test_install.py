@@ -32,8 +32,16 @@ class Install(unittest.TestCase):
         shutil.copy(os.path.join(REPO, "install.sh"), self.repo)
         os.makedirs(os.path.join(self.tmp, "elsewhere", "gone"))
         os.makedirs(os.path.join(self.claude, "skills", "own-real-dir"))
+        # A stub `claude` first on PATH, so no test ever installs a real plugin on this machine.
+        self.bin = os.path.join(self.tmp, "bin")
+        os.makedirs(self.bin)
+        self.claude_log = os.path.join(self.tmp, "claude.log")
+        with open(os.path.join(self.bin, "claude"), "w", newline="\n") as f:
+            f.write('#!/usr/bin/env bash\necho "$*" >> "$CLAUDE_STUB_LOG"\nexit "${CLAUDE_STUB_EXIT:-0}"\n')
+        os.chmod(os.path.join(self.bin, "claude"), 0o755)
         self.env = dict(os.environ, HOME=os.path.join(self.tmp, "home"), CLAUDE_DIR=self.claude,
-                        MSYS="winsymlinks:nativestrict")
+                        MSYS="winsymlinks:nativestrict", CLAUDE_STUB_LOG=self.claude_log,
+                        PATH=self.bin + os.pathsep + os.environ["PATH"])
 
     def bash_path(self, p):
         return sh(f'cygpath -u "{p}" 2>/dev/null || echo "{p}"').stdout.strip()
@@ -194,6 +202,29 @@ class Install(unittest.TestCase):
         self.install("--overlay", ov)
         with open(os.path.join(self.claude, "claude-workflow-overlay")) as f:
             self.assertEqual(f.read().strip(), self.bash_path(ov))
+
+    def claude_calls(self):
+        if not os.path.exists(self.claude_log):
+            return []
+        with open(self.claude_log) as f:
+            return f.read().splitlines()
+
+    def test_installs_the_modern_web_guidance_plugin(self):
+        out = self.install()
+        self.assertEqual(self.claude_calls(), ["plugin install modern-web-guidance@claude-plugins-official"])
+        self.assertIn("plugin  modern-web-guidance", out)
+
+    def test_plugin_already_installed_is_left_alone(self):
+        os.makedirs(os.path.join(self.claude, "plugins", "cache", "claude-plugins-official", "modern-web-guidance"))
+        self.install()
+        self.assertEqual(self.claude_calls(), [])
+
+    def test_a_failed_plugin_install_prints_a_note_and_the_install_still_succeeds(self):
+        self.env["CLAUDE_STUB_EXIT"] = "1"  # no network, or no such marketplace
+        out = self.install()  # asserts exit code 0
+        self.assertIn("note:", out)
+        self.assertIn("claude plugin install modern-web-guidance@claude-plugins-official", out)
+        self.assertTrue(os.path.exists(os.path.join(self.claude, "skills", "ckore-a", "SKILL.md")))
 
     def test_unknown_argument_fails(self):
         r = sh(f'bash "{self.bash_path(os.path.join(self.repo, "install.sh"))}" --nope', self.env)

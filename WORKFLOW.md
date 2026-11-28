@@ -11,26 +11,28 @@ flowchart TD
     R -->|reshape, same behaviour| RF[ckore-refactor<br/>pin, subtract, green steps]
     RF --> BR
     R -->|bug / prod issue| D[ckore-diagnose<br/>pin env + ids, red loop]
-    R -->|feature / UI / behaviour change| G[ckore-design<br/>question rounds, 2–3 approaches,<br/>mockups if visual]
+    R -->|feature / UI / behaviour change| G[ckore-design<br/>question rounds, 2–3 approaches,<br/>mockups if visual, guides if frontend]
     G -.->|observable fork| PT[ckore-prototype<br/>throwaway, observe]
     PT -.-> G
     D --> F[smallest fix + regression test]
     G --> H1[spec in handoff format<br/>+ writing-plans if > a few hours]
     H1 --> SG{Size gate<br/>≥6 tasks / ≥10 files / >1 repo?}
-    SG -->|small| I[implement inline<br/>ckore-tdd]
-    SG -->|big| NB[NEW session, Opus:<br/>/ckore-build handoff<br/>Sonnet workers per task]
+    SG -->|small| I[implement inline<br/>ckore-tdd, guides retrieved first]
+    SG -->|big| NB[NEW session, Opus:<br/>/ckore-build handoff<br/>Sonnet workers per task,<br/>guide ids in each brief]
     NB --> BR
     F --> BR
     I --> BR{Touches shared data,<br/>status, payload, lib?}
     BR -->|yes| X[ckore-blast-radius]
     BR -->|no| RV
-    X --> RV[ckore-review<br/>2 agents, 1 pass]
+    X --> RV[ckore-review<br/>2 agents, 1 pass,<br/>frontend diffs against the guides]
     RV --> S[profile's finish step<br/>PR body through ckore-unslop]
     S --> C{Same correction<br/>happened twice?}
     C -->|yes| CO[ckore-correct → hook / test / lint]
     C -->|no| E[done]
     E -.->|long or costly session| RT[ckore-retro<br/>measure, edit skills]
 ```
+
+"Guides" are [Modern Web Guidance](README.md#modern-web-guidance): for UI, CSS and client JS the design names the guide ids, the implementer retrieves them before coding, and the review checks the diff against them.
 
 ## The first prompt for a ticket or bug
 

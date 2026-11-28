@@ -22,7 +22,7 @@ Pick the branch:
 ## 2. Build it throwaway
 
 - **Location:** outside the source tree, or in a git-ignored `prototypes/<name>/` folder. Never on the feature branch. Nothing writes to a shared DB. If the question needs data, use a copied, redacted fixture or a scratch table named `prototype_<name>`.
-- **Visual:** one HTML file with CDN dependencies, every variant behind one switcher (buttons or a `?v=` param), each labelled. Use the real copy and a realistic amount of real-shaped data, since lorem ipsum hides layout problems. Offer one variant the user didn't ask for if it might win.
+- **Visual:** one HTML file with CDN dependencies, every variant behind one switcher (buttons or a `?v=` param), each labelled. Use the real copy and a realistic amount of real-shaped data, since lorem ipsum hides layout problems. Build variants from platform primitives (`<dialog>`, popover, container queries; Modern Web Guidance `search` when unsure), so the winner ports as it is. Offer one variant the user didn't ask for if it might win.
 - **Logic:** one HTML file or script that pushes the model through the cases that are hard to reason about on paper, and prints the full state after every step.
 - **Empirical:** the smallest script that exercises the question, with the number printed. For timing, follow `ckore-diagnose`'s slow-path rules: several alternating runs, errors counted, and proof the work actually ran.
 - **One command to run it**, stated in the reply.

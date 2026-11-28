@@ -15,6 +15,7 @@ Merges Matt Pocock's `grilling` and superpowers `brainstorming` (its visual comp
 - Finding facts is your job, never the user's. Before asking anything, check whether running something would answer it: a query, a test, or reading the code. If it would, run it and ask nothing. Ask the user only about intent and product choices.
 - Unfamiliar area? Run `ckore-explain` first and use its Preserve / Change / Avoid lines as constraints.
 - A fork whose answer you could **observe** (which layout fits, whether a state model holds, whether it's fast enough) goes to `ckore-prototype`, not to a question round. Ask only taste and product calls.
+- **Frontend?** If the work builds UI, CSS or client JS, run `npx -y modern-web-guidance@latest search "<2–5 word capability>"` (no framework or app nouns), then `retrieve "<id>[,<id>]"`, before step 3, so the approaches use platform primitives (`<dialog>`, popover, container queries) and not hand-rolled ones. Browser policy: the profile's "Browser support", else Baseline Widely available. Not for SQL, API handlers, CI or config.
 - **Scope check:** if the request is several independent pieces (for example, a new API plus a dashboard page plus a cron job), say so in 3 lines or fewer, propose the order, and design only the first piece.
 - **Visual?** If later questions will be about layouts, screens or flows the user would understand better by seeing than by reading, offer the visual companion once, in its own short message (see "Visual companion" below).
 
@@ -52,6 +53,7 @@ Present the chosen approach once, not section by section. Cover only what applie
 - **Data**: collections, fields, statuses and payloads touched, and who else reads them (flag them for `ckore-blast-radius`)
 - **Failure**: errors, retries, idempotency, old documents without the new field
 - **Tests**: the seam each behaviour is tested at
+- **Guides**: the Modern Web Guidance ids the frontend units follow, and the fallback for anything not Widely available
 
 For a reversible choice inside the approved scope, decide it yourself, state it in one line and move on. Pause only for irreversible things: prod writes, force-pushes, deploys, messages to customers.
 
