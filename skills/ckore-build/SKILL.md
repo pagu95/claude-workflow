@@ -14,7 +14,7 @@ Slimmed from superpowers `subagent-driven-development` and Matt Pocock's `implem
 ## 1. Load (one message, all reads together)
 
 - The handoff file from the argument, then the plan it points to.
-- The active profile in `~/.claude/profiles/` (named in the handoff). You'll need "Branches and commits", "Risky areas", "Project skills" and "Test and build".
+- The active profile in `~/.claude/profiles/` (named in the handoff). You'll need "Branches and commits", "Risky areas", "Project skills", "Browser support" and "Test and build".
 - The worktree, branch and base the handoff names. Confirm the branch is checked out, and that `git status` is clean before you start.
 - The root CLAUDE.md and the area CLAUDE.md for each path the plan touches. Read only their gotchas sections. An area with no CLAUDE.md has no area gotchas; that's not an error.
 - Check that the handoff's env and ids are still marked verified. If they aren't, verify them through the profile's prod data access before task 1.
@@ -37,6 +37,9 @@ Task <n>/<N>: <task text copied verbatim from the plan>
 Repo: <absolute path>  Branch: <branch>  Base: <base>
 Area gotchas (pasted by you, ≤30 lines): <from the area CLAUDE.md files you read in step 1>
 Files to change: <from plan>. Don't re-read whole CLAUDE.md files; the gotchas above are what applies.
+Guides (UI, CSS or client-JS tasks only): before coding, run `npx -y modern-web-guidance@latest retrieve "<ids from the handoff>"`
+(no ids: `search "<2–5 word capability>"` first) and follow the guide and its fallbacks. Browser support: <from the
+profile, else Baseline Widely available>. Name the guide ids you used in the report.
 Rules (the `ckore-tdd` skill, in short): one behaviour per test through the public interface; run it and see it fail
 for the missing behaviour, not a typo; smallest code to green; expected values are literals from the spec;
 mock only network, time and third-party clients.
@@ -60,7 +63,7 @@ Report (≤150 words):
 
    Never retry the same brief on the same model unchanged.
 2. **Spec check, only for tasks in the profile's "Risky areas".** Read the task's diff hunk against the task text yourself. No reviewer agent.
-3. **Commit** each task separately, using the profile's commit format and hook rules.
+3. **Commit** each task separately, using the profile's commit format and hook rules, crediting any guide id the worker reported.
 4. **Update the handoff file:** append "Task n done (commit)" under Verified. This lets a crashed or compacted run resume from the file.
 
 ## 5. Finish
@@ -68,7 +71,7 @@ Report (≤150 words):
 1. Run the area's full test and build commands once and quote the results.
 2. `ckore-blast-radius`, if the plan touched data, a payload or a lib that other code reads.
 3. `ckore-review` (2 agents, 1 pass), then fix the findings by its section 5.
-4. The profile's finish skill, if it has one (with any personal overrides the profile lists), or else open the PR yourself. The PR body goes through `ckore-unslop`.
+4. The profile's finish skill, if it has one (with any personal overrides the profile lists), or else open the PR yourself. The PR body goes through `ckore-unslop` and credits the guide ids used.
 
 ## Stop and ask the user when
 

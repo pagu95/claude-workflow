@@ -20,6 +20,9 @@ Copy this file to `~/.claude/profiles/<name>.md` and fill in what applies. Leave
 ## Data store risks
 <!-- review checklist additions for this stack: injection forms, auth gates, hot tables, limits -->
 
+## Browser support
+<!-- default: Baseline Widely available (Modern Web Guidance). List only what differs: the WebView floor of a Capacitor or other wrapped app (minimum Android System WebView and iOS version), a newer feature the project accepts, and the team's convention card if there is one -->
+
 ## Risky areas
 <!-- task kinds that get an extra spec check in `ckore-build` -->
 
