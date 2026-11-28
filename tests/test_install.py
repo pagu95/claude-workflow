@@ -216,8 +216,9 @@ class Install(unittest.TestCase):
 
     def test_plugin_already_installed_is_left_alone(self):
         os.makedirs(os.path.join(self.claude, "plugins", "cache", "claude-plugins-official", "modern-web-guidance"))
-        self.install()
+        out = self.install()
         self.assertEqual(self.claude_calls(), [])
+        self.assertIn("plugin  modern-web-guidance (already installed)", out)
 
     def test_a_failed_plugin_install_prints_a_note_and_the_install_still_succeeds(self):
         self.env["CLAUDE_STUB_EXIT"] = "1"  # no network, or no such marketplace

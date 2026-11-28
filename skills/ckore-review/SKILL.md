@@ -39,7 +39,7 @@ Add this to both prompts:
   - Non-idempotent job or webhook handlers, flagged only where the handler really retries.
   - Everything else listed in the profile's "Data store risks".
 - **Tests** (`tautological-test`). Tautological tests, where the expected value is computed the same way the code computes it.
-- **Modern web** (`legacy-web`), only when the diff touches UI, CSS or client JS. Judge by Modern Web Guidance and the profile's "Browser support" (default: Baseline Widely available); label these "possible" unless a repo rule makes them hard:
+- **Modern web** (`legacy-web`), only when the diff touches UI, CSS or client JS. Judge by the guides the spec names (`npx -y modern-web-guidance@latest retrieve "<ids>"`; no ids: `search "<2–5 word capability>"` first) and the profile's "Browser support" (default: Baseline Widely available); label these "possible" unless a repo rule makes them hard:
   - a legacy pattern a guide covers
   - a feature that isn't Widely available, used without the guide's fallback
   - a native element (`<dialog>`, popover, `<details>`) re-implemented by hand

@@ -71,7 +71,7 @@ Report (≤150 words):
 1. Run the area's full test and build commands once and quote the results.
 2. `ckore-blast-radius`, if the plan touched data, a payload or a lib that other code reads.
 3. `ckore-review` (2 agents, 1 pass), then fix the findings by its section 5.
-4. The profile's finish skill, if it has one (with any personal overrides the profile lists), or else open the PR yourself. The PR body goes through `ckore-unslop`.
+4. The profile's finish skill, if it has one (with any personal overrides the profile lists), or else open the PR yourself. The PR body goes through `ckore-unslop` and credits the guide ids used.
 
 ## Stop and ask the user when
 

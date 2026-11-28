@@ -9,7 +9,7 @@ Built on superpowers `test-driven-development`, Matt Pocock's `tdd` and poteto's
 
 **Profile.** "Test and build" gives the per-area test command. Run that area's command, not the whole suite, while iterating.
 
-**Frontend code.** Before writing UI, CSS or client JS, run `npx -y modern-web-guidance@latest retrieve "<ids the spec names>"`; with no ids, `search "<2–5 word capability>"` first. Follow the guide and its fallbacks under the profile's "Browser support" (default: Baseline Widely available), and credit the guide id in the commit. Not for SQL, API handlers, CI or config.
+**Frontend code.** Before writing UI, CSS or client JS, run `npx -y modern-web-guidance@latest retrieve "<ids the spec names>"`; with no ids, `search "<2–5 word capability>"` first. Follow the guide and its fallbacks under the profile's "Browser support" (default: Baseline Widely available), and credit the guide id in the commit and the PR body. Not for SQL, API handlers, CI or config.
 
 ## The loop, per behaviour
 

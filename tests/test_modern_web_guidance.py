@@ -40,7 +40,8 @@ class ModernWebGuidance(unittest.TestCase):
         self.assertIn(f"Bash({CLI} *)", read("README.md"))
         out = subprocess.run(["git", "-C", REPO, "grep", "-nIE", r"(Bash|PowerShell)\(npx( -y)? ?\*\)", "--", ".", ":!tests"],
                              capture_output=True, text=True)
-        self.assertEqual(out.stdout, "", "a bare npx permission rule is documented")
+        # 1 is git grep's "no match"; anything else means a hit or that the check didn't run
+        self.assertEqual((out.returncode, out.stdout), (1, ""), "a bare npx permission rule is documented")
 
 
 if __name__ == "__main__":
