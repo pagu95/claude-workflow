@@ -30,6 +30,8 @@ Group the plan's tasks into batches:
 
 ## 3. Worker brief (Agent tool, `subagent_type: ckore-builder`, Sonnet)
 
+If `ckore-builder` isn't an available agent type (run `install.sh`; a new agent file can take a minute or a new session to load), use `general-purpose` with `model: sonnet` and say so in the start note.
+
 Each worker gets:
 
 ```

@@ -39,8 +39,8 @@ FAIL_TEXT = re.compile(r"\b[1-9]\d* (failed|failing)\b|\bFAILED\b|\bFAIL\b|[âœ•â
 TEST_FILE = re.compile(r"(^|[/\\])(tests?|__tests__)[/\\]|(^|[/\\])test_[^/\\]*$|_test\.\w+$|\.(test|spec)\.\w+$")
 SOURCE_EXT = re.compile(r"\.(py|js|mjs|cjs|jsx|ts|tsx|go|rs|java|kt|rb|cs|php|swift|vue|svelte|sh)$")
 # Not worth a failing test first: helpers and fixtures, config, type declarations, seeds, migrations.
-EXEMPT = re.compile(r"(^|/)(fixtures|__fixtures__|helpers|mocks|__mocks__|migrations)(/|$)"
-                    r"|\.config\.|\.d\.ts$|(^|/)[^/]*seed[^/]*$", re.IGNORECASE)
+EXEMPT = re.compile(r"(^|/)(fixtures|__fixtures__|__mocks__|test-?utils|test-?helpers|migrations|seeds)/"
+                    r"|\.config\.|\.d\.ts$|(^|/)seeds?[-_.][^/]*$", re.IGNORECASE)
 
 MESSAGE = ("Blocked (L38): write the test and see it fail first; if this file has no testable "
            "behaviour, resend the edit.")
@@ -73,6 +73,12 @@ def resolve(path, cwd):
     return "/".join(parts)
 
 
+def within(path, cwd):
+    """The part of `path` below `cwd`, so folder names above the checkout never count as tests."""
+    base = norm(cwd).rstrip("/") + "/" if cwd else ""
+    return path[len(base):] if base and path.startswith(base) else path
+
+
 def new_state():
     return {"armed": False, "red": False, "seen": [], "blocked": []}
 
@@ -103,10 +109,11 @@ def decide(state, event):
     if event.get("tool_name") not in EDIT_TOOLS or not isinstance(raw, str) or not raw:
         return state, None
     path = resolve(raw, event.get("cwd"))
-    if TEST_FILE.search(path):
+    rel = within(path, event.get("cwd"))
+    if TEST_FILE.search(rel):
         state["armed"] = True
         return state, None
-    if not SOURCE_EXT.search(path) or EXEMPT.search(path) or path in state["seen"]:
+    if not SOURCE_EXT.search(rel) or EXEMPT.search(rel) or path in state["seen"]:
         return state, None
     if state["red"]:
         state["seen"].append(path)

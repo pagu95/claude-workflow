@@ -74,6 +74,17 @@ class RedFirstGuard(unittest.TestCase):
                 self.assertEqual(self.run_hook(self.edit(path))[0], 0)
         self.assertEqual(self.log(), [])
 
+    def test_source_named_like_an_exemption_is_still_source(self):
+        for path in ["src/utils/helpers/price.ts", "src/seedRandom.ts", "lib/reseed.py", "src/mocks.ts"]:
+            with self.subTest(path=path):
+                self.assertEqual(self.run_hook(self.edit(path))[0], 2)
+
+    def test_parent_folder_names_above_cwd_do_not_count(self):
+        # a repo checked out under C:\tests\helpers\ is still a repo: its src/ is source
+        cwd = "C:\\tests\\helpers\\repo"
+        self.assertEqual(self.run_hook(self.edit("src/a.ts", cwd=cwd))[0], 2)
+        self.assertEqual(self.run_hook(self.edit("C:\\tests\\helpers\\repo\\src\\b.ts", cwd=cwd))[0], 2)
+
     def test_same_file_two_spellings_is_one_block(self):
         self.assertEqual(self.run_hook(self.edit("C:\\r\\src\\a.ts"))[0], 2)
         self.assertEqual(self.run_hook(self.edit("c:/r/src/a.ts"))[0], 0)
