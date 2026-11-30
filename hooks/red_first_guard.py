@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""PreToolUse hook (matcher: Edit|Write|MultiEdit): test-first check for builder subagents (L38).
+"""Hook declared for PreToolUse Edit|Write|MultiEdit, PostToolUse and PostToolUseFailure Bash|PowerShell: test-first check for builder subagents (L38).
 
 A builder that edits source before it has seen a test fail builds on a guess. Inside a subagent
 (the event carries `agent_id`; the main thread always passes) the first edit to each SOURCE file
 is blocked once with a message to write the test and see it fail first. The same edit sent again
 passes (the file may have no testable behaviour) and is logged as a resend. Once the agent is
-`red` (a failing test run was seen; set by a later task, today it only comes from state) edits
-pass and are logged with `fired: null`.
+`red` (the last test command run after a test edit failed; read from the shell result) edits
+pass and are logged with `fired: null`. A passing test run clears `red`. Shell results write
+state and log nothing.
 
 Never triggers on non-code files, test files (these arm the agent instead), test helpers and
 fixtures, config files, type declarations, seed scripts and migrations.
@@ -27,6 +28,8 @@ STATE = os.environ.get("CLAUDE_RED_FIRST_GUARD_STATE") or os.path.join(
     os.path.expanduser("~"), ".claude", "red-first-guard")
 KEEP_DAYS = 7
 EDIT_TOOLS = ("Edit", "Write", "MultiEdit")
+SHELL_TOOLS = ("Bash", "PowerShell")
+SHELL_EVENTS = ("PostToolUse", "PostToolUseFailure")
 
 CMD_START = r"(?:^|[;&|\n(])\s*(?:\w+=\S*\s+)*(?:(?:timeout|time)\s+(?:\d+\s+)?)?"
 TEST_CMD = re.compile(CMD_START + r"(?:(?:python3?|py)(?:\s+-\w+)*\s+-m\s+|(?:npx|bunx|pnpx|uv run|poetry run)\s+)?"
@@ -77,10 +80,25 @@ def new_state():
 def decide(state, event):
     """Pure rule. Returns (state, verdict); verdict is None, "block", "resend" or "pass-red".
 
-    None means pass with nothing to log. `state["red"]` is the place a later task sets once a
-    failing test run has been seen."""
+    None means pass with nothing to log. A shell result for a test command sets `state["red"]`
+    to armed-and-failed; any other command changes nothing."""
     state = dict(new_state(), **(state or {}))
-    tool_input = event.get("tool_input") or {}
+    tool_input = event.get("tool_input")
+    tool_input = tool_input if isinstance(tool_input, dict) else {}
+    if event.get("hook_event_name") in SHELL_EVENTS:
+        command = tool_input.get("command")
+        if isinstance(command, str) and TEST_CMD.search(command):
+            response = event.get("tool_response")
+            parts = [event.get("error")]
+            if isinstance(response, dict):
+                parts += [response.get("stdout"), response.get("stderr")]
+            elif isinstance(response, str):
+                parts.append(response)
+            output = "\n".join(p for p in parts if isinstance(p, str))
+            failed = (event.get("hook_event_name") == "PostToolUseFailure"
+                      and not event.get("is_interrupt")) or bool(FAIL_TEXT.search(output))
+            state["red"] = bool(state["armed"] and failed)
+        return state, None
     raw = tool_input.get("file_path")
     if event.get("tool_name") not in EDIT_TOOLS or not isinstance(raw, str) or not raw:
         return state, None
@@ -130,8 +148,11 @@ def main():
         event = json.load(sys.stdin)
     except ValueError:
         return 0
-    if not isinstance(event, dict) or event.get("hook_event_name") != "PreToolUse" \
-            or event.get("tool_name") not in EDIT_TOOLS or not event.get("agent_id"):
+    if not isinstance(event, dict) or not event.get("agent_id"):
+        return 0
+    name, tool = event.get("hook_event_name"), event.get("tool_name")
+    if not ((name == "PreToolUse" and tool in EDIT_TOOLS)
+            or (name in SHELL_EVENTS and tool in SHELL_TOOLS)):
         return 0
     if not isinstance(event.get("tool_input"), dict):
         return 0

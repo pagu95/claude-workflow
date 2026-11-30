@@ -28,6 +28,18 @@ class RedFirstGuard(unittest.TestCase):
             event["agent_id"] = agent
         return event
 
+    def failed(self, command, agent="a1"):
+        return {"session_id": "s1", "hook_event_name": "PostToolUseFailure", "tool_name": "Bash",
+                "tool_input": {"command": command}, "agent_id": agent, "cwd": "C:\\r",
+                "error": "Exit code 1\nF\r\n=====\r\nFAIL: test_y (test_fail.T.test_y)\r\n",
+                "is_interrupt": False}
+
+    def passed(self, command, agent="a1"):
+        return {"session_id": "s1", "hook_event_name": "PostToolUse", "tool_name": "Bash",
+                "tool_input": {"command": command}, "agent_id": agent, "cwd": "C:\\r",
+                "tool_response": {"stdout": "OK\n", "stderr": "", "interrupted": False,
+                                  "isImage": False, "noOutputExpected": False}}
+
     def log(self):
         try:
             with open(os.path.join(self.dir.name, "runs.jsonl"), encoding="utf-8") as f:
@@ -71,6 +83,49 @@ class RedFirstGuard(unittest.TestCase):
     def test_agents_do_not_share_state(self):
         self.assertEqual(self.run_hook(self.edit("src/a.ts", agent="a1"))[0], 2)
         self.assertEqual(self.run_hook(self.edit("src/a.ts", agent="a2"))[0], 2)
+
+    def test_red_run_lets_source_edit_pass(self):
+        self.assertEqual(self.run_hook(self.edit("tests/test_a.py"))[0], 0)
+        self.assertEqual(self.run_hook(self.failed("python -m pytest tests"))[0], 0)
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 0)
+        self.assertEqual([r["fired"] for r in self.log()], [None])
+
+    def test_failure_before_any_test_edit_is_not_red(self):
+        self.assertEqual(self.run_hook(self.failed("pytest"))[0], 0)
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 2)
+
+    def test_passing_run_clears_red(self):
+        self.run_hook(self.edit("tests/test_a.py"))
+        self.run_hook(self.failed("pytest"))
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 0)
+        self.assertEqual(self.run_hook(self.passed("pytest"))[0], 0)
+        self.assertEqual(self.run_hook(self.edit("src/b.py"))[0], 2)
+
+    def test_non_test_command_changes_nothing(self):
+        self.run_hook(self.edit("tests/test_a.py"))
+        self.run_hook(self.failed("npm run build"))
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 2)
+        self.run_hook(self.failed("pytest"))
+        self.run_hook(self.passed("npm run build"))
+        self.assertEqual(self.run_hook(self.edit("src/b.py"))[0], 0)
+
+    def test_unknown_runner_blocks_then_resend(self):
+        self.run_hook(self.edit("tests/test_a.py"))
+        self.assertEqual(self.run_hook(self.failed("make check"))[0], 0)
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 2)
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 0)
+        self.assertEqual([r["fired"] for r in self.log()], ["block", "resend"])
+
+    def test_malformed_shell_results_never_crash(self):
+        self.run_hook(self.edit("tests/test_a.py"))
+        event = self.passed("pytest")
+        event["tool_response"] = "3 failed"
+        self.assertEqual(self.run_hook(event)[0], 0)
+        self.assertEqual(self.run_hook(self.edit("src/a.py"))[0], 0)
+        del event["tool_response"]
+        self.assertEqual(self.run_hook(event)[0], 0)
+        event["tool_input"] = "x"
+        self.assertEqual(self.run_hook(event)[0], 0)
 
     def test_bad_input_passes(self):
         self.assertEqual(self.run_hook("not json")[0], 0)
