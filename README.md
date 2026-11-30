@@ -99,6 +99,6 @@ python -I -m unittest discover hooks
 
 ## Credits and licence
 
-Adapted from [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock's skills](https://github.com/mattpocock/skills) and [superpowers](https://github.com/obra/superpowers); each skill names what it is built on. Their MIT notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+Adapted from [poteto's pstack](https://github.com/cursor/plugins/tree/main/pstack), [Matt Pocock's skills](https://github.com/mattpocock/skills), [superpowers](https://github.com/obra/superpowers) and [DietrichGebert's ponytail](https://github.com/dietrichgebert/ponytail); each skill names what it is built on. Their MIT notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 MIT, see [LICENSE](LICENSE).

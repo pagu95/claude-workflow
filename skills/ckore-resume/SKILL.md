@@ -32,7 +32,7 @@ Put every mismatch under "Changed since the handoff" and append a superseding li
 
 ## 3. Route
 
-Name the resume point and send the remaining work to the matching skill: `ckore-build` with the handoff for a big plan, `ckore-diagnose` from its phase for a bug, `ckore-design` from the open question, `ckore-review` if the code is done, or the profile's finish step if only the PR is left. This skill ends there.
+Name the resume point and send the remaining work to the matching skill: `ckore-build` with the handoff for a big plan, `ckore-diagnose` from its phase for a bug, `ckore-refactor` from the step after its last green one, `ckore-design` from the open question, `ckore-review` if the code is done, or the profile's finish step if only the PR is left. This skill ends there.
 
 ## Reply (≤200 words)
 
