@@ -117,6 +117,20 @@ class Install(unittest.TestCase):
         with open(agent) as f:
             self.assertEqual(f.read(), "---\nname: night-hat\n---\n")
 
+    def test_links_the_red_first_guard_hook_and_the_builder_agent(self):
+        os.makedirs(os.path.join(self.repo, "hooks"))
+        os.makedirs(os.path.join(self.repo, "agents"))
+        with open(os.path.join(self.repo, "hooks", "red_first_guard.py"), "w") as f:
+            f.write("# guard\n")
+        with open(os.path.join(self.repo, "agents", "ckore-builder.md"), "w") as f:
+            f.write("---\nname: ckore-builder\n---\n")
+        self.install()
+        hook = os.path.join(self.claude, "hooks", "red_first_guard.py")
+        self.assertTrue(os.path.islink(hook))
+        with open(hook) as f:
+            self.assertEqual(f.read(), "# guard\n")
+        self.assertTrue(os.path.exists(os.path.join(self.claude, "agents", "ckore-builder.md")))
+
     def test_rerun_without_overlay_keeps_overlay_links(self):
         ov = self.make_overlay()
         self.install("--overlay", ov)

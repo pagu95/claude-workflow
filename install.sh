@@ -7,6 +7,7 @@
 #   <dir>/ledger/LESSONS.md to ~/.claude/retro/LESSONS.md, and records <dir> in ~/.claude/claude-workflow-overlay
 # - a real profile or ledger file is replaced by a link only when its content is identical to the repo's
 # - adds an @import of this repo's CLAUDE.md to ~/.claude/CLAUDE.md (never overwrites the file)
+# - links hooks/red_first_guard.py into ~/.claude/hooks (the ckore-builder agent runs it; other hooks are wired by hand)
 # - installs the Modern Web Guidance plugin if it's missing; a failure there only prints a note
 set -euo pipefail
 
@@ -100,6 +101,8 @@ link_agents() {
 link_skills "$REPO"
 link_profiles "$REPO"
 link_agents "$REPO"
+mkdir -p "$CLAUDE_DIR/hooks"
+link_file "$REPO/hooks/red_first_guard.py" "$CLAUDE_DIR/hooks/red_first_guard.py" "hook    red_first_guard.py"
 if [ -n "$OVERLAY" ]; then
   link_skills "$OVERLAY"
   link_profiles "$OVERLAY"
