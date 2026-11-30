@@ -24,6 +24,8 @@ Most bad investigations start from the wrong environment, branch or id. Write th
 - **Expected**: the result the user expected (fields and status).
 - **Done when**: if it's missing, ask one short question.
 
+**Trail.** Unless the symptom already names a one-line fix, write this block to `~/.claude/handoffs/<TICKET-or-topic>-<YYYY-MM-DD>.md` in the `ckore-handoff` format. Append as each of these lands: the Phase 2 command with its quoted result (Verified), each hypothesis a probe ruled out (Rejected; past 4, merge the weakest into one line), the confirmed root cause (Decisions), the fix's files and the regression test's result (Verified). At the end of every phase, append a superseding `Next step: Phase n`. A crashed or compacted session then resumes from the file, not the transcript.
+
 ## Phase 1: Find the divergence
 
 - **Compare.** Find a case that **works** and one that **fails** on the same path: two records, two users, or before and after a deploy. Diff the data, the log lines and the code branches each one takes. The cause is usually a single divergence.
