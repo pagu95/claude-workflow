@@ -28,7 +28,9 @@ Group the plan's tasks into batches:
 - Anything else runs **sequentially**.
 - Tasks that touch a shared lib or the schema run alone, with the profile's shared-lib skill (if any) in the worker brief.
 
-## 3. Worker brief (Agent tool, `model: sonnet`)
+## 3. Worker brief (Agent tool, `subagent_type: ckore-builder`, Sonnet)
+
+If `ckore-builder` isn't an available agent type (run `install.sh`; a new agent file can take a minute or a new session to load), use `general-purpose` with `model: sonnet` and say so in the start note.
 
 Each worker gets:
 
@@ -59,7 +61,7 @@ Report (≤150 words):
    - **DONE:** run `git diff --stat`, then re-run the task's test command yourself and quote the result. A worker's "passed" is a claim until you've seen it.
    - **DONE_WITH_CONCERNS:** read the concern. Fix it with a follow-up brief, or note it for the final review.
    - **NEEDS_CONTEXT:** add the missing context and re-dispatch on Sonnet.
-   - **BLOCKED** because of reasoning or design: re-dispatch once on **Opus** with what the Sonnet worker learned. If it's still blocked, stop and ask the user.
+   - **BLOCKED** because of reasoning or design: re-dispatch once on **Opus** (`ckore-builder` with `model: opus`) with what the Sonnet worker learned. If it's still blocked, stop and ask the user.
 
    Never retry the same brief on the same model unchanged.
 2. **Spec check, only for tasks in the profile's "Risky areas".** Read the task's diff hunk against the task text yourself. No reviewer agent.

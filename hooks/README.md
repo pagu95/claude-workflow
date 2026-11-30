@@ -1,6 +1,6 @@
 # Hooks
 
-Enforcement for lessons that prose rules can't carry, because the model can't see the fact they depend on. `install.sh` does **not** wire these up; add them to `~/.claude/settings.json` yourself.
+Enforcement for lessons that prose rules can't carry, because the model can't see the fact they depend on. `install.sh` does **not** wire these up; add them to `~/.claude/settings.json` yourself. The one exception is `red_first_guard.py`, which `install.sh` links to `~/.claude/hooks/` and the builder agents declare themselves.
 
 ## `context_guard.py` (lessons L7, L8, L27, L28)
 
@@ -49,6 +49,31 @@ Replayed 2026-11-15 on an overnight run (44 agents): 15 foreground waits of ~10 
     ]
   }
 }
+```
+
+## `red_first_guard.py` (lesson L38)
+
+Runs only inside builder agents (`ckore-builder`, which `ckore-build` spawns, and the night council's `night-glove`), because they declare it in their own frontmatter; the main thread and every other agent never run it. Inside one agent, the first edit to each source file is refused (exit 2) until that agent has edited a test file and then seen a test command fail. A passing test run ends that red, so the next new source file needs a new failing run. The refused edit sent again passes and is logged as a `resend`, for files with no testable behaviour. Non-code files, test files (they arm the agent), fixtures, `__mocks__`, `test-utils`, `*.config.*`, `*.d.ts`, seed scripts and migrations never trigger it. Paths are matched below the agent's `cwd`, so a checkout inside a folder named `tests` still counts as source. It is the rule `tdd_metrics` in `skills/ckore-retro/analyze.py` counts, with the same four patterns (`tests/test_red_first_patterns.py` fails if they drift); the exemptions are the guard's own, so the analyzer still counts those files. A test run the patterns don't know (`python -I hooks/test_x.py`, for one) never sets red, so its source files show up as resends.
+
+A failing run is a `PostToolUseFailure` event (the output is in `error`), or a `PostToolUse` whose output has failure text (a masked exit such as `pytest; echo done`). State is one JSON file per agent under `~/.claude/red-first-guard/<session>/`; each decided source edit appends a line to `runs.jsonl` (`fired`: `block`, `resend` or null for red), and session folders go after 7 days.
+
+Replayed 2026-11-30 over the ten sessions before that day (`python -I hooks/replay_red_first.py <transcript>...`): 8 blocks across 15 source files in `night-glove` threads and 4 across 8 in old general-purpose build workers, the same numbers the analyzer gives as not red-first. There were none in reviewer, tester or Explore threads, and none in the main thread, which never runs the hook (replayed there, it would have fired 4 times). Tests: `python -I hooks/test_red_first_guard.py`, `python -I hooks/test_replay_red_first.py`.
+
+The `test -f` guard makes a missing hook file exit 1 (non-blocking), not python's 2 (a block on every edit).
+
+```yaml
+hooks:
+  PreToolUse:
+    - matcher: "Edit|Write|MultiEdit"
+      hooks:
+        - type: command
+          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && python -I "$HOME/.claude/hooks/red_first_guard.py"
+  PostToolUse:
+    - matcher: "Bash|PowerShell"
+      hooks: [same command]
+  PostToolUseFailure:
+    - matcher: "Bash|PowerShell"
+      hooks: [same command]
 ```
 
 ## `review_guard.py` (lesson L11)
