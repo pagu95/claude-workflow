@@ -5,7 +5,7 @@ description: The one pre-PR review for a branch, covering Standards (repo rules,
 
 # Review
 
-Built on Matt Pocock's two-axis `code-review`, with parts of superpowers `requesting-code-review`, `receiving-code-review` and `verification-before-completion`, the built-in `security-review` and pstack's principles. It has a fixed budget: **two subagents, one pass, a short report.** Don't spawn more agents, and don't re-run the review unless code changed since the last one.
+Built on Matt Pocock's two-axis `code-review`, with parts of superpowers `requesting-code-review`, `receiving-code-review` and `verification-before-completion`, the built-in `security-review`, pstack's principles and one rule from DietrichGebert's ponytail. It has a fixed budget: **two subagents, one pass, a short report.** Don't spawn more agents, and don't re-run the review unless code changed since the last one.
 
 **Profile.** Read the active profile in `~/.claude/profiles/`. Its sections "Branches and commits" and "Data store risks" fill in the specifics below. If no profile matches, use the project's CLAUDE.md.
 
@@ -25,7 +25,7 @@ Opus, because this is the last check before merge; one Opus pass per PR cost ~$1
 
 Add this to both prompts:
 
-> Issue independent reads/greps/git commands together in one message; serialise only when a call needs the previous result. Under 300 words. Findings only, no praise, no summary of the diff. Report only findings you are over 80% sure are real; skip theoretical races, hardening ideas and style. Give each finding `file:line` and the exact scenario that breaks.
+> Issue independent reads/greps/git commands together in one message; serialise only when a call needs the previous result. Under 300 words. Findings only, no praise, no summary of the diff. Report only findings you are over 80% sure are real; skip theoretical races, hardening ideas and style. Give each finding `file:line` and the exact scenario that breaks. When a finding depends on scale, say which load you assumed and where the repo states it.
 
 **Standards agent.** Give it the diff command, the list of standards files, and this checklist. Repo rules always win over the heuristics.
 

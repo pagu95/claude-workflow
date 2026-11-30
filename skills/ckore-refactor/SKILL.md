@@ -6,7 +6,7 @@ argument-hint: "the code to reshape, or empty to look for candidates"
 
 # Refactor
 
-Built on poteto's Refactoring playbook with his `laziness-protocol`, `subtract-before-you-add`, `migrate-callers-then-delete-legacy-apis` and `minimize-reader-load` principles, and Matt Pocock's `improve-codebase-architecture` (the hot-spot scan, the explorer brief and the deletion test). The structure changes and the behaviour does not. A refactor that finds a bug or a missing feature splits it out: ship the structural change first against the pinned behaviour, then send the rest to `ckore-diagnose` or `ckore-design`.
+Built on poteto's Refactoring playbook with his `laziness-protocol`, `subtract-before-you-add`, `migrate-callers-then-delete-legacy-apis` and `minimize-reader-load` principles, and Matt Pocock's `improve-codebase-architecture` (the hot-spot scan, the explorer brief and the deletion test), and three rules from DietrichGebert's ponytail. The structure changes and the behaviour does not. A refactor that finds a bug or a missing feature splits it out: ship the structural change first against the pinned behaviour, then send the rest to `ckore-diagnose` or `ckore-design`.
 
 **Profile.** "Repos and readers" lists callers outside this repo, "Risky areas" marks code that gets `ckore-blast-radius` after, and "Test and build" gives the commands.
 
@@ -28,12 +28,12 @@ Before any structure moves, have a check that captures what the code does today:
 
 ## 3. Name the target shape, smallest first
 
-In ≤5 lines: the module layout, types and call graph as you would build them today, and what gets deleted. The reshape must remove branches, layers or invalid states, not add indirection. Prefer the smallest change that reaches the shape. If the target crosses repos or more than ~10 files, run `ckore-design`'s size gate.
+In ≤5 lines: the module layout, types and call graph as you would build them today, and what gets deleted. The reshape must remove branches, layers or invalid states, not add indirection. Prefer the smallest change that reaches the shape. Split by job, never by line count, and never into helpers that exist only to make a function shorter. If the target crosses repos or more than ~10 files, run `ckore-design`'s size gate.
 
 ## 4. Subtract, then move in green steps
 
-1. **Delete first:** dead code, one-caller wrappers, redundant validators, unused exports. Commit.
-2. **Move in small steps**, running the pin after each.
+1. **Delete first:** dead code, one-caller wrappers, redundant validators, unused exports. Before calling code unused, grep for its name in tests, fixtures, config and strings too. Commit.
+2. **Move in small steps**, running the pin after each. Code you move or merge keeps its error handling and validation.
 3. **Replacing an internal API:** migrate every caller and delete the old API in the same PR. No compatibility shims and no parallel old and new paths, unless a caller is in another repo the profile lists. Then ship the new API first and leave a dated removal note.
 4. **Renames:** grep for the old name afterwards, including strings, templates, config, docs and the profile's sibling repos. Renames miss usages in strings.
 
