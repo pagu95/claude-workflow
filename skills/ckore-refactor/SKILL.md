@@ -37,6 +37,8 @@ In ≤5 lines: the module layout, types and call graph as you would build them t
 3. **Replacing an internal API:** migrate every caller and delete the old API in the same PR. No compatibility shims and no parallel old and new paths, unless a caller is in another repo the profile lists. Then ship the new API first and leave a dated removal note.
 4. **Renames:** grep for the old name afterwards, including strings, templates, config, docs and the profile's sibling repos. Renames miss usages in strings.
 
+For a reshape of more than ~5 steps, keep a trail in `~/.claude/handoffs/<topic>-<YYYY-MM-DD>.md` (the `ckore-handoff` format): the pin command and the target shape before step 1, then one line per green step with its commit. `ckore-resume` picks up from it after a crash or compaction.
+
 ## 5. Prove it, then decide whether to keep it
 
 - Run the pin and the area's full test and build commands, and quote the results.

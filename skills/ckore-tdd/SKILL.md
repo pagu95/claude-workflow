@@ -18,6 +18,7 @@ Built on superpowers `test-driven-development`, Matt Pocock's `tdd` and poteto's
 3. **Green.** Write the smallest code that passes. No options, branches or parameters the test doesn't need.
 4. **Run the area's tests.** Everything that was green stays green. If an existing test now fails, fix the code, not the test. Loosening an assertion, deleting a test or adding a `skip` needs the user's OK. The one exception is a test whose expected behaviour the spec changes.
 5. **Clean up while green**, then re-run. Next behaviour.
+6. **Inline path only** (no `ckore-build` orchestrator): if the design wrote a handoff file, append "Behaviour n done (test name, commit if any)" under Verified, so a crashed or compacted session resumes from the file. Workers don't touch it.
 
 Work in vertical slices: one behaviour through all its layers, then the next. Don't write all the tests first, and don't build a layer at a time.
 
