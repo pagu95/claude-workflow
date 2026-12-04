@@ -71,6 +71,18 @@ class ContextGuard(unittest.TestCase):
         _, out = self.run_hook(self.event(300_000, 95))
         self.assertEqual(json.loads(out)["decision"], "block")
 
+    def test_handoff_prompt_passes_the_idle_hold_and_size_warning(self):
+        for i, prompt in enumerate(["/ckore-handoff", "  /handoff then stop",
+                                    "<command-name>/ckore-handoff</command-name>"]):
+            ev = dict(self.event(400_000, 90, session=f"h{i}"), prompt=prompt)
+            self.assertEqual(self.run_hook(ev), (0, ""), prompt)
+        self.assertEqual([r["fired"] for r in self.runs()], ["handoff"] * 3)
+
+    def test_prompt_only_mentioning_handoff_is_still_held(self):
+        ev = dict(self.event(300_000, 90), prompt="why did the handoff fail?")
+        _, out = self.run_hook(ev)
+        self.assertIn('"block"', out)
+
     def test_idle_under_the_context_line_passes_quietly(self):
         self.assertEqual(self.run_hook(self.event(150_000, 90)), (0, ""))
 

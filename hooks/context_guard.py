@@ -7,6 +7,7 @@ growing one past the handoff point (L8). The model can't see either; the transcr
   after such a gap is held once (L28: six warnings in one work-repo feature were all read past); sending it
   again goes through, so continuing stays one keystroke away.
 - Size: context crossed SIZE_CTX (then every SIZE_STEP more). Warns once per step.
+- A prompt that runs the handoff command is what both messages ask for, so it passes silently.
 
 Always exits 0. Prints nothing when there is nothing to say.
 """
@@ -21,6 +22,7 @@ IDLE_CTX = 200_000
 SIZE_CTX = 250_000
 SIZE_STEP = 150_000
 WRITE_PER_MTOK = 8.0      # Opus 5.5, 1h cache write (ckore-retro/prices.json, 2026-11-17)
+HANDOFF = re.compile(r"^\s*(<command-name>)?/(ckore-)?handoff\b")
 STATE = os.environ.get("CLAUDE_CONTEXT_GUARD_STATE") or os.path.join(
     os.path.expanduser("~"), ".claude", "context-guard")
 
@@ -112,7 +114,9 @@ def main():
     idle = (datetime.datetime.now(datetime.timezone.utc) - when).total_seconds() / 60
     msg = fired = None
     block = False
-    if idle > IDLE_MIN and ctx > IDLE_CTX:
+    if HANDOFF.match(event.get("prompt") or ""):
+        fired = "handoff"
+    elif idle > IDLE_MIN and ctx > IDLE_CTX:
         cost = ctx / 1e6 * WRITE_PER_MTOK
         block = not idle_seen(session, when)
         fired = "idle-block" if block else "idle"
