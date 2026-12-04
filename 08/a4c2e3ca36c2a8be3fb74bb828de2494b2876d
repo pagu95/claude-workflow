@@ -1,0 +1,21 @@
+hooks/context_guard.py
+  s_053e95ce2bb259::t_b09ab7600ddc11 10,25,117-119
+hooks/test_context_guard.py
+  s_053e95ce2bb259::t_4d44e23eda1ea1 74-85
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "08a4c2e3ca36c2a8be3fb74bb828de2494b2876d",
+  "prompts": {},
+  "sessions": {
+    "s_053e95ce2bb259": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8510782f-7cd8-449c-ba9a-2e417fe1e42b",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
