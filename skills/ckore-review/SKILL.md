@@ -5,7 +5,7 @@ description: The one pre-PR review for a branch, covering Standards (repo rules,
 
 # Review
 
-Built on Matt Pocock's two-axis `code-review`, with parts of superpowers `requesting-code-review`, `receiving-code-review` and `verification-before-completion`, the built-in `security-review`, pstack's principles and one rule from DietrichGebert's ponytail. It has a fixed budget: **two subagents, one pass, a short report.** Don't spawn more agents, and don't re-run the review unless code changed since the last one.
+Built on Matt Pocock's two-axis `code-review`, with parts of superpowers `requesting-code-review`, `receiving-code-review` and `verification-before-completion`, the built-in `security-review`, pstack's principles and one rule from DietrichGebert's ponytail. It has a fixed budget: **two subagents, one pass, a short report** (plus the Sonnet shadows while the §3 trial runs). Don't spawn more agents, and don't re-run the review unless code changed since the last one.
 
 **Profile.** Read the active profile in `~/.claude/profiles/`. Its sections "Branches and commits" and "Data store risks" fill in the specifics below. If no profile matches, use the project's CLAUDE.md.
 
@@ -22,6 +22,8 @@ Built on Matt Pocock's two-axis `code-review`, with parts of superpowers `reques
 ## 3. Two subagents in parallel (one message, model: opus)
 
 Opus, because this is the last check before merge; one Opus pass per PR cost ~$1–1.20 (2026-11-03, L11). Start both descriptions with `[review-skill]` so `hooks/review_guard.py` lets them through. Fixes that come out of the review are mechanical: apply them inline or with a Sonnet agent. An overnight-council Hat (private overlay skills) that wrote or holds the spec does the Spec pass itself and spawns only the Standards agent (L21).
+
+**Trial: Opus vs Sonnet (L11, from 2026-12-08, ends after 6 reviews).** In the same message also spawn a Sonnet shadow of each agent with the same prompt, description `[review-skill] <axis> shadow`. Never report the shadows' findings. After §4's verification, tag each confirmed finding `logic`, `flow` or `code` and append one line per axis to `~/.claude/retro/review-trial.jsonl`: `{"date","axis","opus":n,"sonnet":n,"sonnet_missed":["logic"|"flow"|"code"],"sonnet_only":n}`, opening the Sonnet-only findings too. Decision: an axis moves to Sonnet only if over the 6 reviews it missed no `logic` or `flow` finding; one miss keeps that axis on Opus. `ckore-retro` reads the file at the next run.
 
 Add this to both prompts:
 
