@@ -1,0 +1,29 @@
+agents/ckore-builder.md
+  s_5d876385059291::t_58c76097fcfa2a 11,16,21
+hooks/README.md
+  s_5d876385059291::t_96a47547069b42 70,81-82,119-120
+hooks/brief_guard.py
+  s_5d876385059291::t_825e41e821fa31 12-13,17,20-22,37,44,46
+hooks/review_guard.py
+  s_5d876385059291::t_27780f00d88d61 9-10,14,17-19,37,39
+hooks/test_brief_guard.py
+  s_5d876385059291::t_1d715b73271122 6,15,17
+hooks/test_fire_log.py
+  s_5d876385059291::t_15a93a7e1537a6 1-61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "0686682f7d3de468233fd440045f67dc3a3bb1af",
+  "prompts": {},
+  "sessions": {
+    "s_5d876385059291": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "c0d22ebd-c8b1-4a32-adf8-7732aa43fa74",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
