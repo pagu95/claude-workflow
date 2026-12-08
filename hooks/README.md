@@ -67,7 +67,7 @@ hooks:
     - matcher: "Edit|Write|MultiEdit"
       hooks:
         - type: command
-          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && python -I "$HOME/.claude/hooks/red_first_guard.py"
+          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && "$(command -v python3 || command -v python)" -I "$HOME/.claude/hooks/red_first_guard.py"
   PostToolUse:
     - matcher: "Bash|PowerShell"
       hooks: [same command]
@@ -77,6 +77,8 @@ hooks:
 ```
 
 ## `review_guard.py` (lesson L11)
+
+Fire log: every Agent call it evaluates appends one line to `~/.claude/review-guard/runs.jsonl` (`pass` or `block`, with `session`, `agent_type`, `model`; no prompt text), via `fire_log.py`. Tests: `python -I hooks/test_fire_log.py`.
 
 A `PreToolUse` hook on `Agent`. It blocks a subagent whose description says "review" and whose brief is about a PR, diff or branch, unless the description starts with `[review-skill]`, the marker the `ckore-review` skill adds. The model gets a message telling it to run `ckore-review` instead. Agents that fix, apply or address findings pass, and so do any other agents and bad input.
 
@@ -113,6 +115,8 @@ Tests: `python -I hooks/test_pr_body_guard.py`.
 ```
 
 ## `brief_guard.py` (lessons L18, L30)
+
+Fire log: every Agent call it evaluates appends one line to `~/.claude/brief-guard/runs.jsonl` (`pass`, `block-model` (L30) or `block-claude-md` (L18), with `session`, `agent_type`, `model`; no prompt text), via `fire_log.py`. Tests: `python -I hooks/test_fire_log.py`.
 
 A `PreToolUse` hook on `Agent`. It blocks a general-purpose agent (or one with no `subagent_type`) that sets no `model`, since it would inherit the main thread's Opus (L30); typed agents such as Explore and prod-investigator pass. Replayed 2026-11-17 over 30 days of transcripts: 106 calls in 16 sessions would have been held for a model choice, none of them `ckore-review` agents (those already set one). It also blocks an agent whose description starts with an overnight-council role (Hat, Glove, Scout, Tester, Hand, Leg) unless its brief contains "Don't re-read CLAUDE.md" (straight or curly apostrophe), the line the council's core rules require (the overnight skills aren't in this release). Any other tool and bad input pass. On a 2026-11-05 overnight run, none of 76 briefs carried the line and subagents read CLAUDE.md files 32 times; 45 of those agents would have been blocked.
 

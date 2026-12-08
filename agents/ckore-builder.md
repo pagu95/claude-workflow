@@ -8,17 +8,17 @@ hooks:
     - matcher: "Edit|Write|MultiEdit"
       hooks:
         - type: command
-          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && python -I "$HOME/.claude/hooks/red_first_guard.py"
+          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && "$(command -v python3 || command -v python)" -I "$HOME/.claude/hooks/red_first_guard.py"
   PostToolUse:
     - matcher: "Bash|PowerShell"
       hooks:
         - type: command
-          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && python -I "$HOME/.claude/hooks/red_first_guard.py"
+          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && "$(command -v python3 || command -v python)" -I "$HOME/.claude/hooks/red_first_guard.py"
   PostToolUseFailure:
     - matcher: "Bash|PowerShell"
       hooks:
         - type: command
-          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && python -I "$HOME/.claude/hooks/red_first_guard.py"
+          command: test -f "$HOME/.claude/hooks/red_first_guard.py" && "$(command -v python3 || command -v python)" -I "$HOME/.claude/hooks/red_first_guard.py"
 ---
 
 You are a ckore-build worker. The brief carries the task, files, test command and report format.

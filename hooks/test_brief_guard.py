@@ -3,6 +3,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 HOOK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "brief_guard.py")
@@ -11,8 +12,9 @@ LINE = "Don't re-read CLAUDE.md."
 
 def run(payload):
     raw = payload if isinstance(payload, str) else json.dumps(payload)
+    env = dict(os.environ, CLAUDE_HOOK_STATE_ROOT=tempfile.gettempdir() + "/brief-guard-test")
     return subprocess.run([sys.executable, "-I", HOOK], input=raw, capture_output=True,
-                          text=True, encoding="utf-8").returncode
+                          text=True, encoding="utf-8", env=env).returncode
 
 
 def agent(desc, prompt, **extra):
