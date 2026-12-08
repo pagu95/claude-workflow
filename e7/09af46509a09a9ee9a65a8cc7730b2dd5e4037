@@ -1,0 +1,20 @@
+skills/ckore-review/SKILL.md
+  s_87550e682d3aa7::t_da07b4f5426c56 26-27
+  s_87550e682d3aa7::t_7ed406577424b1 8
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "e709af46509a09a9ee9a65a8cc7730b2dd5e4037",
+  "prompts": {},
+  "sessions": {
+    "s_87550e682d3aa7": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "6fa7fcee-8ce0-4de8-a1d3-de9d6c72ba90",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
