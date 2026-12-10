@@ -5,7 +5,11 @@ description: Diagnosis loop for bugs, prod incidents and slow paths. Use when th
 
 # Diagnose
 
-Built on Matt Pocock's `diagnosing-bugs`, with parts of superpowers `systematic-debugging` and `verification-before-completion` and pstack's principles. The order matters: pin the facts, get a red signal, then theorise. Skip a phase only with a stated reason.
+Built on Matt Pocock's `diagnosing-bugs`, with parts of superpowers `systematic-debugging` and `verification-before-completion` and pstack's principles.
+
+**Goal:** the root cause, fixed where the system first went wrong, proven by the user's own symptom going from red to green. **Done when** Phase 6's list holds.
+
+Two parts always apply, because skipping them caused the worst investigations: Phase 0 (pin env and ids before reading code) and Phase 2 (a red command before any theory). Phases 1, 3 and 4 are tools: use the ones this bug needs, in the order that helps. The phase numbers stay so the trail can name where you are.
 
 **Profile.** Read the active profile in `~/.claude/profiles/` (the one whose "Applies to" matches this repo). Its sections "Environments and ids", "Prod data access" and "Test and build" fill in the specifics below. If no profile matches, take them from the project's CLAUDE.md and ask for what's missing.
 
@@ -48,11 +52,11 @@ Special cases:
 
 If you can't build a loop, stop. Say what you tried, and ask for access, a captured artifact, or permission to add temporary logging. **No red command, no hypotheses.**
 
-Then shrink it. Cut fields, records and steps until every remaining part is needed for the failure.
+If the repro carries more than the failure needs, shrink it: cut fields, records and steps until every remaining part matters.
 
 ## Phase 3: Hypotheses (short)
 
-Give at most 5 ranked hypotheses, one line each, in this form: "If X, then changing Y makes it go green." Show them to the user in a list of 5 lines or fewer. They often know which one it is. Don't block if they're away.
+When the red loop and the divergence don't already point at one cause, give at most 5 ranked hypotheses, one line each, in this form: "If X, then changing Y makes it go green." Show them to the user in a list of 5 lines or fewer. They often know which one it is. Don't block if they're away.
 
 ## Phase 4: Probe
 
