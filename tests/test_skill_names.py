@@ -41,7 +41,9 @@ def reference_patterns(name):
 def tracked_text_files():
     out = subprocess.run(["git", "ls-files"], cwd=REPO, capture_output=True, text=True, check=True)
     for rel in out.stdout.splitlines():
-        if rel.startswith("tests/"):  # the tests name the patterns and the built-ins on purpose
+        # Tests name the patterns, the built-ins and legacy names on purpose (context_guard's test
+        # checks that the old /handoff still passes the idle hold).
+        if rel.startswith("tests/") or os.path.basename(rel).startswith("test_"):
             continue
         if os.path.splitext(rel)[1] in TEXT_EXT and os.path.isfile(os.path.join(REPO, rel)):
             yield rel

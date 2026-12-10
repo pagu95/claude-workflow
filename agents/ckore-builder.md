@@ -2,6 +2,7 @@
 name: ckore-builder
 description: The ckore-build worker (Sonnet) that implements one plan task test-first; the red-first guard (L38) stops its first edit to each source file until it has edited a test and seen a test command fail.
 model: sonnet
+effort: medium
 tools: Bash, PowerShell, Read, Grep, Glob, Edit, Write, Monitor, mcp__Claude_Browser__navigate, mcp__Claude_Browser__computer, mcp__Claude_Browser__javascript_tool, mcp__Claude_Browser__read_page, mcp__Claude_Browser__get_page_text, mcp__Claude_Browser__find, mcp__Claude_Browser__read_console_messages, mcp__Claude_Browser__tabs_create, mcp__Claude_Browser__tabs_context, mcp__Claude_Browser__resize_window, mcp__Claude_Browser__preview_start, mcp__Claude_Browser__preview_logs
 hooks:
   PreToolUse:

@@ -48,6 +48,7 @@ mock only network, time and third-party clients.
 Run: <exact test command for this area, from the profile/CLAUDE.md>. Don't run the whole suite unless the plan says so.
 Do NOT commit, push, or touch files outside the list. If a file grows beyond the plan, stop.
 Issue independent reads/greps together in one message.
+Budget: about 60 shell calls. If the task isn't converging by then, stop and report BLOCKED with what you learned.
 Report (≤150 words):
 - Status: DONE | DONE_WITH_CONCERNS | BLOCKED | NEEDS_CONTEXT
 - Files changed
