@@ -9,6 +9,8 @@ Merges Matt Pocock's `grilling` and superpowers `brainstorming` (its visual comp
 
 **Gate:** no code, scaffolding or implementation skill until the user has approved the decisions (step 5). This applies to small changes too, but a small change gets a 3-line design.
 
+The approval gate and the size gate (step 6) always apply. Steps 1–4 are the order that usually works, not a checklist: skip one that adds nothing for this change and say so in one line.
+
 ## 1. Context and scope (no questions yet)
 
 - Read the CLAUDE.md files for the area. Send code questions to an Explore subagent (`model: sonnet`); before the design rests on its claim that something is the only path, grep for the others yourself (L32). Send prod-data questions to the active profile's prod data access (`~/.claude/profiles/`; ids plus a time window). If the profile's "Project skills" names a knowledge-base or "does this exist?" skill, run it first.
@@ -29,7 +31,7 @@ Treat the open decisions as a tree. The **frontier** is every decision whose pre
 ```
 
 - Word each question so that "yes" accepts your recommendation. The user replies "1 yes, 2 no: X, 3 yes".
-- Round 1 always covers **expected end state** and **done when**, unless the user already gave them.
+- Round 1 covers **expected end state** and **done when**, unless the user already gave them. Without them one design grew for ~$12 before shrinking to a +29/−1 fix (2026-10-12, L4).
 - Add nothing between the questions: no preamble, no recap.
 - A question that depends on an unanswered one, or on a running lookup, waits for a later round. Ask the rest now.
 - The rounds are done only when the frontier is empty and nothing is silently assumed.
@@ -37,14 +39,14 @@ Treat the open decisions as a tree. The **frontier** is every decision whose pre
 
 ## 3. Approaches
 
-Once the frontier is mostly settled, show **2–3 approaches**, recommended one first:
+Once the frontier is mostly settled and there is a real choice, show **2–3 approaches**, recommended one first. If only one approach makes sense, name it and why in one line, and go to step 4.
 
 ```
 **A (recommended)** — <1 line>. + <gain>. − <cost>.
 **B** — …
 ```
 
-Always include the **smallest change that meets "done when"** as one of the options. Ask before any approach that adds queues, locks, jobs, tables, collections or new services. Follow existing patterns in the repo. Fix existing problems only where they block this work, with no unrelated refactors.
+When you show options, one of them is the **smallest change that meets "done when"**. Ask before any approach that adds queues, locks, jobs, tables, collections or new services. Follow existing patterns in the repo. Fix existing problems only where they block this work, with no unrelated refactors.
 
 ## 4. Design (≤15 lines)
 
@@ -61,7 +63,7 @@ For a reversible choice inside the approved scope, decide it yourself, state it 
 
 1. Ask once: "Agreed?" If the user changes anything, update and ask again.
 2. Write the agreed design in the `ckore-handoff` format at `~/.claude/handoffs/<TICKET>-<YYYY-MM-DD>.md`. The decisions, rejected approaches, design and "done when" go there. This file is the spec, and it survives compaction. Don't write or commit a spec into the repo unless the user asks.
-3. Self-review the file before showing it: no TBDs, no contradictions, no requirement that reads two ways, and small enough for one implementation plan.
+3. The spec is ready when it has no TBDs, no contradictions, no requirement that reads two ways, and is small enough for one implementation plan.
 4. **Name pairs.** If the design calls something by a word the code doesn't use (e.g. the product says "store", the table is `shops`, the code says "tenant"), add a "done when" item: one line pairing the words in the touched area's `CLAUDE.md`, unless it's already there. If the area (the deepest folder holding the files that use the word) has no `CLAUDE.md`, create one with a `## Gotchas` heading and just that line under it, so `ckore-build` reads it. Don't fall back to the root file. Put the pair where the word is used, not in a glossary. A separate glossary file was rejected because a second definition drifts from the first (2026-11-05).
 5. If the work is more than a few hours, write the plan by [PLAN.md](PLAN.md) (read it only then). Then run the size gate.
 
