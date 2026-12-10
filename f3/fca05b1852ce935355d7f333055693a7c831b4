@@ -1,0 +1,27 @@
+skills/ckore-diagnose/SKILL.md
+  s_4cf5cd32bb38da::t_314600e0eca835 59
+  s_4cf5cd32bb38da::t_a2ab46a1160231 8-12
+  s_4cf5cd32bb38da::t_9738e59738f109 55
+skills/ckore-design/SKILL.md
+  s_4cf5cd32bb38da::t_7fbc43bc49ebfc 66
+  s_4cf5cd32bb38da::t_daf526278e5498 42
+  s_4cf5cd32bb38da::t_d80d4438eefee3 34
+  s_4cf5cd32bb38da::t_3239b7c65ff6f4 12-13
+  s_4cf5cd32bb38da::t_cc801c284a0dd5 49
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.6",
+  "base_commit_sha": "f3fca05b1852ce935355d7f333055693a7c831b4",
+  "prompts": {},
+  "sessions": {
+    "s_4cf5cd32bb38da": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "8293d1d2-e589-412d-89e2-8893f3f29a1a",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Christos Karytsas <christos.karytsas@instashop.ae>"
+    }
+  }
+}
